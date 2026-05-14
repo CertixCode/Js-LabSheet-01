@@ -1,0 +1,533 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>JS Lab Sheet Answers</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            fontFamily: {
+              display: ["Poppins", "ui-sans-serif", "system-ui", "sans-serif"],
+            },
+          },
+        },
+      };
+    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body
+    class="min-h-screen bg-gradient-to-br from-slate-100 via-cyan-50 to-emerald-50 font-display text-slate-800"
+  >
+    <main class="mx-auto w-full max-w-5xl px-4 py-8 sm:px-6 lg:py-12">
+      <section
+        class="overflow-hidden rounded-2xl border border-slate-200 bg-white/90 shadow-xl shadow-slate-300/30 backdrop-blur-sm"
+      >
+        <header
+          class="border-b border-slate-200 bg-slate-50/90 px-5 py-4 sm:px-6"
+        >
+          <h1
+            class="text-xl font-bold tracking-tight text-slate-900 sm:text-2xl"
+          >
+            JavaScript Lab Sheet
+          </h1>
+          <p class="mt-1 text-sm text-slate-600">
+            Click <span class="font-semibold text-cyan-700">Answer</span> to run
+            each question function or use
+            <span class="font-semibold text-emerald-700">View Question</span>
+            to see the full prompt.
+          </p>
+        </header>
+
+        <div class="overflow-x-auto">
+          <table class="min-w-full divide-y divide-slate-200">
+            <thead class="bg-slate-100">
+              <tr>
+                <th
+                  class="px-4 py-3 text-left text-xs font-semibold uppercase tracking-wider text-slate-600 sm:px-6"
+                >
+                  Question
+                </th>
+                <th
+                  class="px-4 py-3 text-left text-xs font-semibold uppercase tracking-wider text-slate-600 sm:px-6"
+                >
+                  Action
+                </th>
+                <th
+                  class="px-4 py-3 text-left text-xs font-semibold uppercase tracking-wider text-slate-600 sm:px-6"
+                >
+                  View Question
+                </th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-100 bg-white">
+              <tr class="hover:bg-cyan-50/60">
+                <td class="px-4 py-3 sm:px-6">1st Question</td>
+                <td class="px-4 py-3 sm:px-6">
+                  <button
+                    class="inline-flex items-center rounded-lg bg-cyan-600 px-4 py-2 text-sm font-semibold text-white shadow-sm transition hover:bg-cyan-700 focus:outline-none focus-visible:ring-2 focus-visible:ring-cyan-500 focus-visible:ring-offset-2"
+                    onclick="firstQuestion()"
+                  >
+                    Answer
+                  </button>
+                </td>
+                <td class="px-4 py-3 sm:px-6">
+                  <button
+                    class="inline-flex items-center rounded-lg bg-emerald-600 px-4 py-2 text-sm font-semibold text-white shadow-sm transition hover:bg-emerald-700 focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500 focus-visible:ring-offset-2"
+                    onclick="viewQuestion(1)"
+                  >
+                    View
+                  </button>
+                </td>
+              </tr>
+              <tr class="hover:bg-cyan-50/60">
+                <td class="px-4 py-3 sm:px-6">2nd Question</td>
+                <td class="px-4 py-3 sm:px-6">
+                  <button
+                    class="inline-flex items-center rounded-lg bg-cyan-600 px-4 py-2 text-sm font-semibold text-white shadow-sm transition hover:bg-cyan-700 focus:outline-none focus-visible:ring-2 focus-visible:ring-cyan-500 focus-visible:ring-offset-2"
+                    onclick="secondQuestion()"
+                  >
+                    Answer
+                  </button>
+                </td>
+                <td class="px-4 py-3 sm:px-6">
+                  <button
+                    class="inline-flex items-center rounded-lg bg-emerald-600 px-4 py-2 text-sm font-semibold text-white shadow-sm transition hover:bg-emerald-700 focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500 focus-visible:ring-offset-2"
+                    onclick="viewQuestion(2)"
+                  >
+                    View
+                  </button>
+                </td>
+              </tr>
+              <tr class="hover:bg-cyan-50/60">
+                <td class="px-4 py-3 sm:px-6">3rd Question</td>
+                <td class="px-4 py-3 sm:px-6">
+                  <button
+                    class="inline-flex items-center rounded-lg bg-cyan-600 px-4 py-2 text-sm font-semibold text-white shadow-sm transition hover:bg-cyan-700 focus:outline-none focus-visible:ring-2 focus-visible:ring-cyan-500 focus-visible:ring-offset-2"
+                    onclick="thirdQuestion()"
+                  >
+                    Answer
+                  </button>
+                </td>
+                <td class="px-4 py-3 sm:px-6">
+                  <button
+                    class="inline-flex items-center rounded-lg bg-emerald-600 px-4 py-2 text-sm font-semibold text-white shadow-sm transition hover:bg-emerald-700 focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500 focus-visible:ring-offset-2"
+                    onclick="viewQuestion(3)"
+                  >
+                    View
+                  </button>
+                </td>
+              </tr>
+              <tr class="hover:bg-cyan-50/60">
+                <td class="px-4 py-3 sm:px-6">4th Question</td>
+                <td class="px-4 py-3 sm:px-6">
+                  <button
+                    class="inline-flex items-center rounded-lg bg-cyan-600 px-4 py-2 text-sm font-semibold text-white shadow-sm transition hover:bg-cyan-700 focus:outline-none focus-visible:ring-2 focus-visible:ring-cyan-500 focus-visible:ring-offset-2"
+                    onclick="fourthQuestion()"
+                  >
+                    Answer
+                  </button>
+                </td>
+                <td class="px-4 py-3 sm:px-6">
+                  <button
+                    class="inline-flex items-center rounded-lg bg-emerald-600 px-4 py-2 text-sm font-semibold text-white shadow-sm transition hover:bg-emerald-700 focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500 focus-visible:ring-offset-2"
+                    onclick="viewQuestion(4)"
+                  >
+                    View
+                  </button>
+                </td>
+              </tr>
+              <tr class="hover:bg-cyan-50/60">
+                <td class="px-4 py-3 sm:px-6">5th Question</td>
+                <td class="px-4 py-3 sm:px-6">
+                  <button
+                    class="inline-flex items-center rounded-lg bg-cyan-600 px-4 py-2 text-sm font-semibold text-white shadow-sm transition hover:bg-cyan-700 focus:outline-none focus-visible:ring-2 focus-visible:ring-cyan-500 focus-visible:ring-offset-2"
+                    onclick="fifthQuestion()"
+                  >
+                    Answer
+                  </button>
+                </td>
+                <td class="px-4 py-3 sm:px-6">
+                  <button
+                    class="inline-flex items-center rounded-lg bg-emerald-600 px-4 py-2 text-sm font-semibold text-white shadow-sm transition hover:bg-emerald-700 focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500 focus-visible:ring-offset-2"
+                    onclick="viewQuestion(5)"
+                  >
+                    View
+                  </button>
+                </td>
+              </tr>
+              <tr class="hover:bg-cyan-50/60">
+                <td class="px-4 py-3 sm:px-6">6th Question</td>
+                <td class="px-4 py-3 sm:px-6">
+                  <button
+                    class="inline-flex items-center rounded-lg bg-cyan-600 px-4 py-2 text-sm font-semibold text-white shadow-sm transition hover:bg-cyan-700 focus:outline-none focus-visible:ring-2 focus-visible:ring-cyan-500 focus-visible:ring-offset-2"
+                    onclick="sixthQuestion()"
+                  >
+                    Answer
+                  </button>
+                </td>
+                <td class="px-4 py-3 sm:px-6">
+                  <button
+                    class="inline-flex items-center rounded-lg bg-emerald-600 px-4 py-2 text-sm font-semibold text-white shadow-sm transition hover:bg-emerald-700 focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500 focus-visible:ring-offset-2"
+                    onclick="viewQuestion(6)"
+                  >
+                    View
+                  </button>
+                </td>
+              </tr>
+              <tr class="hover:bg-cyan-50/60">
+                <td class="px-4 py-3 sm:px-6">7th Question</td>
+                <td class="px-4 py-3 sm:px-6">
+                  <button
+                    class="inline-flex items-center rounded-lg bg-cyan-600 px-4 py-2 text-sm font-semibold text-white shadow-sm transition hover:bg-cyan-700 focus:outline-none focus-visible:ring-2 focus-visible:ring-cyan-500 focus-visible:ring-offset-2"
+                    onclick="seventhQuestion()"
+                  >
+                    Answer
+                  </button>
+                </td>
+                <td class="px-4 py-3 sm:px-6">
+                  <button
+                    class="inline-flex items-center rounded-lg bg-emerald-600 px-4 py-2 text-sm font-semibold text-white shadow-sm transition hover:bg-emerald-700 focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500 focus-visible:ring-offset-2"
+                    onclick="viewQuestion(7)"
+                  >
+                    View
+                  </button>
+                </td>
+              </tr>
+              <tr class="hover:bg-cyan-50/60">
+                <td class="px-4 py-3 sm:px-6">8th Question</td>
+                <td class="px-4 py-3 sm:px-6">
+                  <button
+                    class="inline-flex items-center rounded-lg bg-cyan-600 px-4 py-2 text-sm font-semibold text-white shadow-sm transition hover:bg-cyan-700 focus:outline-none focus-visible:ring-2 focus-visible:ring-cyan-500 focus-visible:ring-offset-2"
+                    onclick="eighthQuestion()"
+                  >
+                    Answer
+                  </button>
+                </td>
+                <td class="px-4 py-3 sm:px-6">
+                  <button
+                    class="inline-flex items-center rounded-lg bg-emerald-600 px-4 py-2 text-sm font-semibold text-white shadow-sm transition hover:bg-emerald-700 focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500 focus-visible:ring-offset-2"
+                    onclick="viewQuestion(8)"
+                  >
+                    View
+                  </button>
+                </td>
+              </tr>
+              <tr class="hover:bg-cyan-50/60">
+                <td class="px-4 py-3 sm:px-6">9th Question</td>
+                <td class="px-4 py-3 sm:px-6">
+                  <button
+                    class="inline-flex items-center rounded-lg bg-cyan-600 px-4 py-2 text-sm font-semibold text-white shadow-sm transition hover:bg-cyan-700 focus:outline-none focus-visible:ring-2 focus-visible:ring-cyan-500 focus-visible:ring-offset-2"
+                    onclick="ninthQuestion()"
+                  >
+                    Answer
+                  </button>
+                </td>
+                <td class="px-4 py-3 sm:px-6">
+                  <button
+                    class="inline-flex items-center rounded-lg bg-emerald-600 px-4 py-2 text-sm font-semibold text-white shadow-sm transition hover:bg-emerald-700 focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500 focus-visible:ring-offset-2"
+                    onclick="viewQuestion(9)"
+                  >
+                    View
+                  </button>
+                </td>
+              </tr>
+              <tr class="hover:bg-cyan-50/60">
+                <td class="px-4 py-3 sm:px-6">10th Question</td>
+                <td class="px-4 py-3 sm:px-6">
+                  <button
+                    class="inline-flex items-center rounded-lg bg-cyan-600 px-4 py-2 text-sm font-semibold text-white shadow-sm transition hover:bg-cyan-700 focus:outline-none focus-visible:ring-2 focus-visible:ring-cyan-500 focus-visible:ring-offset-2"
+                    onclick="tenthQuestion()"
+                  >
+                    Answer
+                  </button>
+                </td>
+                <td class="px-4 py-3 sm:px-6">
+                  <button
+                    class="inline-flex items-center rounded-lg bg-emerald-600 px-4 py-2 text-sm font-semibold text-white shadow-sm transition hover:bg-emerald-700 focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500 focus-visible:ring-offset-2"
+                    onclick="viewQuestion(10)"
+                  >
+                    View
+                  </button>
+                </td>
+              </tr>
+              <tr class="hover:bg-cyan-50/60">
+                <td class="px-4 py-3 sm:px-6">11th Question</td>
+                <td class="px-4 py-3 sm:px-6">
+                  <button
+                    class="inline-flex items-center rounded-lg bg-cyan-600 px-4 py-2 text-sm font-semibold text-white shadow-sm transition hover:bg-cyan-700 focus:outline-none focus-visible:ring-2 focus-visible:ring-cyan-500 focus-visible:ring-offset-2"
+                    onclick="eleventhQuestion()"
+                  >
+                    Answer
+                  </button>
+                </td>
+                <td class="px-4 py-3 sm:px-6">
+                  <button
+                    class="inline-flex items-center rounded-lg bg-emerald-600 px-4 py-2 text-sm font-semibold text-white shadow-sm transition hover:bg-emerald-700 focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500 focus-visible:ring-offset-2"
+                    onclick="viewQuestion(11)"
+                  >
+                    View
+                  </button>
+                </td>
+              </tr>
+              <tr class="hover:bg-cyan-50/60">
+                <td class="px-4 py-3 sm:px-6">12th Question</td>
+                <td class="px-4 py-3 sm:px-6">
+                  <button
+                    class="inline-flex items-center rounded-lg bg-cyan-600 px-4 py-2 text-sm font-semibold text-white shadow-sm transition hover:bg-cyan-700 focus:outline-none focus-visible:ring-2 focus-visible:ring-cyan-500 focus-visible:ring-offset-2"
+                    onclick="twelfthQuestion()"
+                  >
+                    Answer
+                  </button>
+                </td>
+                <td class="px-4 py-3 sm:px-6">
+                  <button
+                    class="inline-flex items-center rounded-lg bg-emerald-600 px-4 py-2 text-sm font-semibold text-white shadow-sm transition hover:bg-emerald-700 focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500 focus-visible:ring-offset-2"
+                    onclick="viewQuestion(12)"
+                  >
+                    View
+                  </button>
+                </td>
+              </tr>
+              <tr class="hover:bg-cyan-50/60">
+                <td class="px-4 py-3 sm:px-6">13th Question</td>
+                <td class="px-4 py-3 sm:px-6">
+                  <button
+                    class="inline-flex items-center rounded-lg bg-cyan-600 px-4 py-2 text-sm font-semibold text-white shadow-sm transition hover:bg-cyan-700 focus:outline-none focus-visible:ring-2 focus-visible:ring-cyan-500 focus-visible:ring-offset-2"
+                    onclick="thirteenthQuestion()"
+                  >
+                    Answer
+                  </button>
+                </td>
+                <td class="px-4 py-3 sm:px-6">
+                  <button
+                    class="inline-flex items-center rounded-lg bg-emerald-600 px-4 py-2 text-sm font-semibold text-white shadow-sm transition hover:bg-emerald-700 focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500 focus-visible:ring-offset-2"
+                    onclick="viewQuestion(13)"
+                  >
+                    View
+                  </button>
+                </td>
+              </tr>
+              <tr class="hover:bg-cyan-50/60">
+                <td class="px-4 py-3 sm:px-6">14th Question</td>
+                <td class="px-4 py-3 sm:px-6">
+                  <button
+                    class="inline-flex items-center rounded-lg bg-cyan-600 px-4 py-2 text-sm font-semibold text-white shadow-sm transition hover:bg-cyan-700 focus:outline-none focus-visible:ring-2 focus-visible:ring-cyan-500 focus-visible:ring-offset-2"
+                    onclick="fourteenthQuestion()"
+                  >
+                    Answer
+                  </button>
+                </td>
+                <td class="px-4 py-3 sm:px-6">
+                  <button
+                    class="inline-flex items-center rounded-lg bg-emerald-600 px-4 py-2 text-sm font-semibold text-white shadow-sm transition hover:bg-emerald-700 focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500 focus-visible:ring-offset-2"
+                    onclick="viewQuestion(14)"
+                  >
+                    View
+                  </button>
+                </td>
+              </tr>
+              <tr class="hover:bg-cyan-50/60">
+                <td class="px-4 py-3 sm:px-6">15th Question</td>
+                <td class="px-4 py-3 sm:px-6">
+                  <button
+                    class="inline-flex items-center rounded-lg bg-cyan-600 px-4 py-2 text-sm font-semibold text-white shadow-sm transition hover:bg-cyan-700 focus:outline-none focus-visible:ring-2 focus-visible:ring-cyan-500 focus-visible:ring-offset-2"
+                    onclick="fifteenthQuestion()"
+                  >
+                    Answer
+                  </button>
+                </td>
+                <td class="px-4 py-3 sm:px-6">
+                  <button
+                    class="inline-flex items-center rounded-lg bg-emerald-600 px-4 py-2 text-sm font-semibold text-white shadow-sm transition hover:bg-emerald-700 focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500 focus-visible:ring-offset-2"
+                    onclick="viewQuestion(15)"
+                  >
+                    View
+                  </button>
+                </td>
+              </tr>
+              <tr class="hover:bg-cyan-50/60">
+                <td class="px-4 py-3 sm:px-6">16th Question</td>
+                <td class="px-4 py-3 sm:px-6">
+                  <button
+                    class="inline-flex items-center rounded-lg bg-cyan-600 px-4 py-2 text-sm font-semibold text-white shadow-sm transition hover:bg-cyan-700 focus:outline-none focus-visible:ring-2 focus-visible:ring-cyan-500 focus-visible:ring-offset-2"
+                    onclick="sixteenthQuestion()"
+                  >
+                    Answer
+                  </button>
+                </td>
+                <td class="px-4 py-3 sm:px-6">
+                  <button
+                    class="inline-flex items-center rounded-lg bg-emerald-600 px-4 py-2 text-sm font-semibold text-white shadow-sm transition hover:bg-emerald-700 focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500 focus-visible:ring-offset-2"
+                    onclick="viewQuestion(16)"
+                  >
+                    View
+                  </button>
+                </td>
+              </tr>
+              <tr class="hover:bg-cyan-50/60">
+                <td class="px-4 py-3 sm:px-6">17th Question</td>
+                <td class="px-4 py-3 sm:px-6">
+                  <button
+                    class="inline-flex items-center rounded-lg bg-cyan-600 px-4 py-2 text-sm font-semibold text-white shadow-sm transition hover:bg-cyan-700 focus:outline-none focus-visible:ring-2 focus-visible:ring-cyan-500 focus-visible:ring-offset-2"
+                    onclick="seventeenthQuestion()"
+                  >
+                    Answer
+                  </button>
+                </td>
+                <td class="px-4 py-3 sm:px-6">
+                  <button
+                    class="inline-flex items-center rounded-lg bg-emerald-600 px-4 py-2 text-sm font-semibold text-white shadow-sm transition hover:bg-emerald-700 focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500 focus-visible:ring-offset-2"
+                    onclick="viewQuestion(17)"
+                  >
+                    View
+                  </button>
+                </td>
+              </tr>
+              <tr class="hover:bg-cyan-50/60">
+                <td class="px-4 py-3 sm:px-6">18th Question</td>
+                <td class="px-4 py-3 sm:px-6">
+                  <button
+                    class="inline-flex items-center rounded-lg bg-cyan-600 px-4 py-2 text-sm font-semibold text-white shadow-sm transition hover:bg-cyan-700 focus:outline-none focus-visible:ring-2 focus-visible:ring-cyan-500 focus-visible:ring-offset-2"
+                    onclick="eighteenthQuestion()"
+                  >
+                    Answer
+                  </button>
+                </td>
+                <td class="px-4 py-3 sm:px-6">
+                  <button
+                    class="inline-flex items-center rounded-lg bg-emerald-600 px-4 py-2 text-sm font-semibold text-white shadow-sm transition hover:bg-emerald-700 focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500 focus-visible:ring-offset-2"
+                    onclick="viewQuestion(18)"
+                  >
+                    View
+                  </button>
+                </td>
+              </tr>
+              <tr class="hover:bg-cyan-50/60">
+                <td class="px-4 py-3 sm:px-6">19th Question</td>
+                <td class="px-4 py-3 sm:px-6">
+                  <button
+                    class="inline-flex items-center rounded-lg bg-cyan-600 px-4 py-2 text-sm font-semibold text-white shadow-sm transition hover:bg-cyan-700 focus:outline-none focus-visible:ring-2 focus-visible:ring-cyan-500 focus-visible:ring-offset-2"
+                    onclick="nineteenthQuestion()"
+                  >
+                    Answer
+                  </button>
+                </td>
+                <td class="px-4 py-3 sm:px-6">
+                  <button
+                    class="inline-flex items-center rounded-lg bg-emerald-600 px-4 py-2 text-sm font-semibold text-white shadow-sm transition hover:bg-emerald-700 focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500 focus-visible:ring-offset-2"
+                    onclick="viewQuestion(19)"
+                  >
+                    View
+                  </button>
+                </td>
+              </tr>
+              <tr class="hover:bg-cyan-50/60">
+                <td class="px-4 py-3 sm:px-6">20th Question</td>
+                <td class="px-4 py-3 sm:px-6">
+                  <button
+                    class="inline-flex items-center rounded-lg bg-cyan-600 px-4 py-2 text-sm font-semibold text-white shadow-sm transition hover:bg-cyan-700 focus:outline-none focus-visible:ring-2 focus-visible:ring-cyan-500 focus-visible:ring-offset-2"
+                    onclick="twentiethQuestion()"
+                  >
+                    Answer
+                  </button>
+                </td>
+                <td class="px-4 py-3 sm:px-6">
+                  <button
+                    class="inline-flex items-center rounded-lg bg-emerald-600 px-4 py-2 text-sm font-semibold text-white shadow-sm transition hover:bg-emerald-700 focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500 focus-visible:ring-offset-2"
+                    onclick="viewQuestion(20)"
+                  >
+                    View
+                  </button>
+                </td>
+              </tr>
+              <tr class="hover:bg-cyan-50/60">
+                <td class="px-4 py-3 sm:px-6">21st Question</td>
+                <td class="px-4 py-3 sm:px-6">
+                  <button
+                    class="inline-flex items-center rounded-lg bg-cyan-600 px-4 py-2 text-sm font-semibold text-white shadow-sm transition hover:bg-cyan-700 focus:outline-none focus-visible:ring-2 focus-visible:ring-cyan-500 focus-visible:ring-offset-2"
+                    onclick="twentyfirstQuestion()"
+                  >
+                    Answer
+                  </button>
+                </td>
+                <td class="px-4 py-3 sm:px-6">
+                  <button
+                    class="inline-flex items-center rounded-lg bg-emerald-600 px-4 py-2 text-sm font-semibold text-white shadow-sm transition hover:bg-emerald-700 focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500 focus-visible:ring-offset-2"
+                    onclick="viewQuestion(21)"
+                  >
+                    View
+                  </button>
+                </td>
+              </tr>
+              <tr class="hover:bg-cyan-50/60">
+                <td class="px-4 py-3 sm:px-6">22nd Question</td>
+                <td class="px-4 py-3 sm:px-6">
+                  <button
+                    class="inline-flex items-center rounded-lg bg-cyan-600 px-4 py-2 text-sm font-semibold text-white shadow-sm transition hover:bg-cyan-700 focus:outline-none focus-visible:ring-2 focus-visible:ring-cyan-500 focus-visible:ring-offset-2"
+                    onclick="twentysecondQuestion()"
+                  >
+                    Answer
+                  </button>
+                </td>
+                <td class="px-4 py-3 sm:px-6">
+                  <button
+                    class="inline-flex items-center rounded-lg bg-emerald-600 px-4 py-2 text-sm font-semibold text-white shadow-sm transition hover:bg-emerald-700 focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500 focus-visible:ring-offset-2"
+                    onclick="viewQuestion(22)"
+                  >
+                    View
+                  </button>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+    <script>
+      const questionTexts = [
+        "If the total bill is more than Rs. 1000, apply a 10% discount and print the final amount.",
+        "If marks >= 50 print Pass, otherwise print Fail. Use the ternary operator.",
+        "Using switch, print Stop for Red, Ready for Yellow, and Go for Green.",
+        "If mobile data usage exceeds 10 GB, print Limit Exceeded.",
+        "Calculate electricity bill: units <= 50 charged at Rs. 2/unit, above 50 charged at Rs. 3/unit.",
+        "If balance >= withdrawal amount allow the transaction, otherwise print Insufficient Balance.",
+        "Print Child ticket if age < 12, Normal ticket if age is 12 to 60, and Senior discount if age > 60.",
+        "If age >= 18 print Eligible to drive, otherwise print Not Eligible.",
+        "If order total >= Rs. 5000 apply free shipping, otherwise add Rs. 250 as shipping fee.",
+        "Print Hot if temperature > 30, Normal if 20 to 30, and Cold if below 20.",
+        "Input a username and password. Print Login Success if both are correct, otherwise print Login Failed.",
+        "Classify GPA: >= 3.7 First Class, 3.0-3.69 Second Upper, 2.0-2.99 Second Lower, below 2.0 Fail.",
+        "An online exam system: if a student scores >= 90 give 'A', >= 75 give 'B', >= 60 give 'C', >= 50 give 'D', else 'F'. Also check if they are eligible for a re-test (score between 45-49).",
+        "If the customer is VIP, apply a 20% discount using the ternary operator.",
+        "Build a calculator using switch that performs +, -, *, and /. Handle division by zero as invalid input.",
+        "An inventory system: use a ternary to label stock as 'In Stock', 'Low Stock' (< 10 units), or 'Out of Stock' (0 units). Combine with a ternary to show or hide a 'Notify Me' button.",
+        "Write a program combining if-else, ternary, and operators: check if positive or negative, and if positive check even or odd.",
+        "Write a program to find the maximum of three numbers using nested ternary operators.",
+        "Given an integer array, loop through the elements and stop the loop when you find the first negative number. Print all the elements before that negative number. Input: [4, 7, 9, -2, 5, 6] Output: 4,7,9.",
+        "Given an integer array, loop through it and skip all even numbers. Print only the odd numbers. Input: [10, 15, 20, 25, 30] Output: 15, 25.",
+        "Given an array of integers, find the first number greater than 50 and stop the loop immediately using break. Input: [10, 20, 45, 60, 70] Output: 60.",
+        "Given an array of integers, loop through it and skip numbers divisible by 3 using continue. Print the remaining numbers.",
+      ];
+
+      function viewQuestion(questionNumber) {
+        const questionText = questionTexts[questionNumber - 1];
+
+        if (!questionText) {
+          alert("Question not found.");
+          return;
+        }
+
+        alert(`Q${questionNumber}: ${questionText}`);
+      }
+    </script>
+    <script src="answers.js"></script>
+  </body>
+</html>
